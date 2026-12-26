@@ -1,60 +1,76 @@
-## 📌 Overview
+# QSR Data Mining Intelligence Dashboard
 
-Quick Service Restaurants process thousands of daily orders, leaving valuable cross-selling and supply-chain patterns hidden in Point-of-Sale (POS) logs. QSR Data Mining Intelligence is a lightweight, zero-dependency analytics interface built to bridge raw data mining outputs with day-to-day store operations[cite: 1, 2].
+**Interactive Quick Service Restaurant (QSR) dashboard concept connecting sales KPIs, inventory visibility, and Market Basket Analysis (Apriori) association rules to combo-meal recommendations.**
 
-Instead of static reports, store managers get an actionable command center that connects daily sales velocity, warehouse depletion, and Apriori association rules directly to POS menu bundling[cite: 1, 2].
+- **Data Mining Notebook (External Google Colab):** [Open Colab Workflow](https://colab.research.google.com/drive/1joJ_yeRAlc0MbD3B7S3PCKDjB26px3ay?usp=sharing)
 
-Colab Code Link 🔗 https://colab.research.google.com/drive/1joJ_yeRAlc0MbD3B7S3PCKDjB26px3ay?usp=sharing
+> **Data & Implementation Notice:** The HTML dashboard in this repository is a **static, illustrative frontend prototype** (metrics such as `$1,245,670` revenue YTD, inventory depletion bars, and `Burger → Fries` rules are hardcoded in `index.html`, and interactive controls display toast notifications). The Python Apriori mining logic currently resides in the external Google Colab notebook linked above and is **pending export/commit into this repository as a `.ipynb` file**.
 
-## ✨ Core Modules and Capabilities
+---
 
-| Module | Business Problem Solved | Key Functionality |
+## 1. Project Overview
+
+Quick Service Restaurants generate thousands of Point-of-Sale (POS) orders daily. This project bridges Market Basket Analysis (association rules mined with the Apriori algorithm) with an executive store-operations dashboard concept covering sales velocity, inventory status, and cross-sell bundle ideas.
+
+## 2. Problem Statement
+
+Store managers often rely on static sales reports that fail to connect high-lift item pairings to actionable menu combos and stockout risks.
+
+## 3. Core Dashboard Modules
+
+| Module | Business Purpose | Prototype Behavior |
 | :--- | :--- | :--- |
-| 📊 Executive KPI Cards | Instant health check of store unit economics | Tracks Total Revenue YTD ($1,245,670), Avg Order Value ($14.32), Total Transactions (86,984), and Avg Basket Size (2.4 Items) with period-over-period trend indicators |
-| 📈 Restaurant Sales Analysis | Spotting revenue dips and weekly momentum | Responsive custom SVG area and line chart tracking daily sales across multi-week windows with timeframe filtering (Last 30 Days, Last Quarter, Year to Date) |
-| 📦 Warehouse and Inventory | Preventing stockouts during peak hours | Visual depletion meters highlighting critical low-stock items (such as Chicken Breasts at 95 units) with one-click restock order triggers |
-| 🛒 Market Basket Analysis | Discovering what customers buy together | Surfaces Apriori association rules (Antecedent to Consequent) ranked by Confidence (%) and Lift score |
-| 🍟 Combo Meal Recommendations | Increasing Average Order Value (AOV) | Converts high-lift pairs into discounted bundle cards (The Classic Combo, Cheese and Chill) ready to push straight to the POS terminal[cite: 1, 2] |
+| **Executive KPI Cards** | Track Revenue YTD, AOV, Transactions, and Avg Basket Size | Illustrative static snapshot |
+| **Sales Trend Chart** | Monitor revenue momentum across time windows | Custom SVG area/line chart with timeframe dropdown |
+| **Warehouse & Inventory** | Highlight critical low-stock items (e.g., Chicken Breasts) | Depletion meters + toast-triggered restock button |
+| **Market Basket Analysis** | Surface Apriori rules (Antecedent → Consequent, Confidence, Lift) | Hardcoded rule table illustrating high-lift pairings |
+| **Combo Meal Recommendations** | Convert item pairs into bundle cards | Illustrative bundle cards (The Classic Combo, Cheese & Chill) |
 
-## 🧠 How the Data Mining Logic Works
+## 4. Market Basket Analysis Concepts
 
-| Metric | Example Rule | Value | What It Means |
-| :--- | :--- | :--- | :--- |
-| 🎯 Confidence | Burger to Fries | 78% | Measures the likelihood that a customer buys Fries given they have already added a Burger to their tray |
-| 🚀 Lift | Burger to Fries | 2.14 | Measures how much more frequently two items are bought together compared to random chance (any score above 1.0 signals a strong pairing for bundles)[cite: 1, 2] |
+- **Support:** Fraction of all transactions containing both items (`P(A ∩ B)`).
+- **Confidence:** Conditional probability that a customer buys item `B` given item `A` (`P(B | A)`).
+- **Lift:** Ratio of observed co-occurrence to expected co-occurrence under independence (`Confidence / P(B)`). Lift `> 1.0` indicates positive association.
 
-## 🛠️ Architecture and Tech Stack
+*(Example shown in UI prototype: `Burger → Fries`, illustrative Confidence `78%`, Lift `2.14`.)*
 
-| Layer | Technology | Role in Project |
-| :--- | :--- | :--- |
-| 🏗️ Structure | Semantic HTML5 | Modular card-based dashboard layout |
-| 🎨 Styling | Modern CSS3 | 12-column CSS Grid, Flexbox, custom gradient accents, and Inter typography |
-| 📉 Data Visualization | Custom SVG | Hand-crafted scalable vector graphics with linear gradient fills and interactive hover nodes |
-| ⚡ Interactivity | Vanilla JavaScript | Handles timeframe toggles, restock workflows, POS sync actions, and toast notifications[cite: 2] |
+## 5. Technology Stack
 
-## 🚀 Quick Start
+- **Frontend Prototype:** Semantic HTML5, CSS3 (12-column Grid, Flexbox), Custom SVG, Vanilla JavaScript
+- **Data Mining (Colab):** Python, Apriori algorithm (`mlxtend` — external Colab link)
 
-| Step | Action | Command |
-| :--- | :--- | :--- |
-| 1️⃣ Clone | Download the repository locally | `git clone https://github.com/your-username/qsr-data-mining-dashboard.git` |
-| 2️⃣ Navigate | Move into the project directory | `cd qsr-data-mining-dashboard` |
-| 3️⃣ Launch | Open directly in any web browser | `open data_mining_insights_dashboard.html` |
+## 6. Installation & Execution
 
-## 📁 Repository Layout
+No build step required for the dashboard UI:
 
-| File | Description |
-| :--- | :--- |
-| 📄 `data_mining_insights_dashboard.html` | Complete UI, styles, SVG charts, and JS logic[cite: 2] |
-| 📝 `README.md` | Project documentation |
+```bash
+git clone https://github.com/Rajvardhan-21/QSR-Data-Mining-Intelligence-Dashboard.git
+cd QSR-Data-Mining-Intelligence-Dashboard
+# Open index.html in any modern browser
+```
 
-## 🗺️ Roadmap
+## 7. Project Structure
 
-| Status | Planned Feature | Description |
-| :--- | :--- | :--- |
-| 🐍 Planned | Python Backend Integration | Connect a FastAPI or Flask service using mlxtend (apriori and association_rules) to dynamically compute rules from uploaded CSV transaction logs |
-| 🔄 Planned | Dynamic Timeframe Filtering | Update SVG data points and KPI cards dynamically when switching between Last 30 Days, Last Quarter, and Year to Date |
-| 🎛️ Planned | Custom Combo Builder | Allow managers to set custom discount percentages and auto-calculate projected margin impact before pushing to POS |
+```text
+QSR-Data-Mining-Intelligence-Dashboard/
+├── index.html   # Complete static dashboard prototype (renamed from "data_mining_insights_dashboard (1).html")
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-## 👨‍💻 Author
+## 8. Screenshots
 
-Rajvardhan Yadav
+*Genuine UI screenshots pending capture from the rendered `index.html` dashboard.*
+
+## 9. Roadmap
+
+- Commit the external Google Colab Apriori notebook and sample/attributed transaction CSV under `notebooks/` and `data/`.
+- Replace hardcoded HTML metrics with dynamic JSON outputs generated by a Python `mlxtend` Apriori pipeline.
+- Wire timeframe selectors to real aggregated data slices.
+
+## 10. Author & License
+
+**Rajvardhan Yadav** · B.Sc. Data Science Student, VSIT Mumbai  
+[GitHub](https://github.com/Rajvardhan-21) · [LinkedIn](https://www.linkedin.com/in/rajvardhan-yadav-496926370/) · [Portfolio](https://rajvardhan-phi.vercel.app/)  
+Licensed under the [MIT License](./LICENSE).
